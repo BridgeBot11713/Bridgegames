@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Clicker | BridgeGames</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080b16;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+.game {
+  padding: 30px;
+  width: min(90%, 400px);
+  background: #151d35;
+  border: 1px solid #22e6ff;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #22e6ff44;
+}
+h1 { color: #22e6ff; }
+.brand {
+  color: #a855f7;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+#score { font-size: 55px; margin: 25px; }
+button {
+  padding: 16px 30px;
+  border: 0;
+  border-radius: 12px;
+  background: #a855f7;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #22aeea; }
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="brand">BRIDGEGAMES PRESENTS</div>
+  <h1>⚡ NEON CLICKER</h1>
+  <p>Click as fast as you can!</p>
+  <div id="score">0</div>
+  <button id="click">CLICK ME!</button>
+  <p>Time left: <span id="time">20</span>s</p>
+  <p id="message">Press START GAME to play.</p>
+  <button id="start">START GAME</button>
+</div>
+
+<script>
+let score = 0;
+let time = 20;
+let running = false;
+let timer;
+
+const scoreDisplay = document.getElementById("score");
+const timeDisplay = document.getElementById("time");
+const message = document.getElementById("message");
+
+document.getElementById("start").onclick = () => {
+  clearInterval(timer);
+  score = 0;
+  time = 20;
+  running = true;
+
+  scoreDisplay.textContent = score;
+  timeDisplay.textContent = time;
+  message.textContent = "Go! Go! Go!";
+
+  timer = setInterval(() => {
+    time--;
+    timeDisplay.textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      running = false;
+      message.textContent =
+        "Game over! Final score: " + score;
+    }
+  }, 1000);
+};
+
+document.getElementById("click").onclick = () => {
+  if (!running) return;
+  score++;
+  scoreDisplay.textContent = score;
+};
+</script>
+</body>
+</html>
